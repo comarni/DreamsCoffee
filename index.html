@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dreams Coffee: Cafetería artesanal en Alcobendas. Café de especialidad, bebidas premium y ambiente acogedor.">
+    <meta name="keywords" content="cafetería, café, Alcobendas, café de especialidad, bebidas, desayunos, meriendas">
+    <meta name="author" content="Dreams Coffee">
+    <title>Dreams Coffee - Cafetería de Especialidad | Alcobendas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Dreams <span>Coffee</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="cart-icon" id="cartIcon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Dreams Coffee</h1>
+            <p>Donde cada taza cuenta una historia</p>
+            <button class="cta-btn" onclick="scrollToSection('menu')">Ver Menú</button>
+        </div>
+    </section>
+
+    <!-- MENÚ DE PRODUCTOS -->
+    <section class="catalogo" id="menu">
+        <div class="container">
+            <h2>Nuestro Menú</h2>
+            <div class="productos-grid" id="productosGrid">
+                <!-- Los productos se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRITO MODAL -->
+    <div class="modal-cart" id="modalCart">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tu Pedido</h2>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="cart-empty">Tu carrito está vacío</div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">€0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>IVA (21%):</span>
+                        <span id="iva">€0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">€0.00</span>
+                    </div>
+                </div>
+                <button class="btn-checkout" id="checkoutBtn" onclick="checkout()">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="sobre-nosotros" id="nosotros">
+        <div class="container">
+            <div class="sobre-nosotros-texto">
+                <h2>Nuestra Pasión por el Café</h2>
+                <p>
+                    Dreams Coffee nació hace 8 años con un sueño claro: crear un espacio donde 
+                    el café de especialidad y el ambiente acogedor se fusionaran para ofrecer 
+                    una experiencia única en Alcobendas.
+                </p>
+                <p>
+                    Cada grano es seleccionado cuidadosamente de las mejores fincas del mundo. 
+                    Nuestros baristas expertos transforman cada tostado en una experiencia 
+                    sensorial incomparable.
+                </p>
+                <div class="valores">
+                    <div class="valor">
+                        <h3>☕ Café de Origen</h3>
+                        <p>Granos seleccionados de fincas certificadas de comercio justo.</p>
+                    </div>
+                    <div class="valor">
+                        <h3>🎨 Arte Latte</h3>
+                        <p>Cada bebida es una obra de arte preparada con dedicación.</p>
+                    </div>
+                    <div class="valor">
+                        <h3>🌱 Sostenibilidad</h3>
+                        <p>Compromiso con el medio ambiente y prácticas ecológicas.</p>
+                    </div>
+                    <div class="valor">
+                        <h3>🏡 Ambiente Único</h3>
+                        <p>Espacio diseñado para disfrutar, trabajar o socializar.</p>
+                    </div>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=400&fit=crop" alt="Dreams Coffee interior" class="sobre-nosotros-img">
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonios">
+        <div class="container">
+            <h2>Lo Que Dicen Nuestros Clientes</h2>
+            <div class="testimonios-grid">
+                <div class="testimonio-card">
+                    <div class="testimonios-stars">★★★★★</div>
+                    <p class="testimonio-texto">
+                        "El mejor café de Alcobendas sin duda. El ambiente es perfecto para trabajar y el flat white es espectacular."
+                    </p>
+                    <p class="testimonio-autor">— Ana Martínez</p>
+                </div>
+                <div class="testimonio-card">
+                    <div class="testimonios-stars">★★★★★</div>
+                    <p class="testimonio-texto">
+                        "Me encanta venir cada mañana. Los baristas son súper amables y el café está siempre en su punto perfecto."
+                    </p>
+                    <p class="testimonio-autor">— Carlos López</p>
+                </div>
+                <div class="testimonio-card">
+                    <div class="testimonios-stars">★★★★★</div>
+                    <p class="testimonio-texto">
+                        "Descubrí Dreams Coffee hace un mes y ya es mi segunda casa. Café increíble y bollería deliciosa."
+                    </p>
+                    <p class="testimonio-autor">— Laura García</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="galeria">
+        <div class="container">
+            <h2>Momentos Dreams</h2>
+            <div class="galeria-grid">
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Café de especialidad">
+                    <div class="galeria-overlay">
+                        <div class="galeria-overlay-text">
+                            <h3>Especialidad</h3>
+                            <p>Café de origen único</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Arte latte">
+                    <div class="galeria-overlay">
+                        <div class="galeria-overlay-text">
+                            <h3>Arte Latte</h3>
+                            <p>Creatividad en cada taza</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Ambiente acogedor">
+                    <div class="galeria-overlay">
+                        <div class="galeria-overlay-text">
+                            <h3>Ambiente</h3>
+                            <p>Tu espacio ideal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Repostería artesanal">
+                    <div class="galeria-overlay">
+                        <div class="galeria-overlay-text">
+                            <h3>Repostería</h3>
+                            <p>Dulces artesanales</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Desayunos">
+                    <div class="galeria-overlay">
+                        <div class="galeria-overlay-text">
+                            <h3>Desayunos</h3>
+                            <p>Comienza el día bien</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Bebidas frías">
+                    <div class="galeria-overlay">
+                        <div class="galeria-overlay-text">
+                            <h3>Frappés</h3>
+                            <p>Refrescantes y deliciosos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2>Visítanos</h2>
+            <div class="contacto-container">
+                <div class="contacto-info">
+                    <div class="contacto-item">
+                        <div class="contacto-icon">📍</div>
+                        <div class="contacto-icon-texto">
+                            <h3>Ubicación</h3>
+                            <p>Calle de los Sueños, 123<br>28100 Alcobendas, Madrid</p>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <div class="contacto-icon">📱</div>
+                        <div class="contacto-icon-texto">
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/34600000000" target="_blank" style="color: #666; text-decoration: none; font-weight: 600;">+34 600 000 000</a><br>Lun-Dom: 8:00 - 21:00</p>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <div class="contacto-icon">✉️</div>
+                        <div class="contacto-icon-texto">
+                            <h3>Email</h3>
+                            <p>info@dreamscoffee.es<br>pedidos@dreamscoffee.es</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contacto-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="ubicacion">
+        <div class="container">
+            <h2>Cómo Llegar</h2>
+            <div class="mapa-container">
+                <a href="https://maps.app.goo.gl/F3LFPSicShft41Vi9" target="_blank" style="display: block; width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 10;"></a>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3045.8!2d-3.6349!3d40.5333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4227ecbfd3f185%3A0x!2sAlcobendas%2C%20Madrid!5e0!3m2!1ses!2ses!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dreams Coffee</h3>
+                <p>Cafetería de especialidad con más de 8 años creando momentos inolvidables en cada taza.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#menu">Menú</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📍 Calle de los Sueños, 123 - Alcobendas, Madrid</p>
+                <p><a href="https://wa.me/34600000000" target="_blank" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-weight: 600;">📱 +34 600 000 000</a></p>
+                <p>✉️ info@dreamscoffee.es</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="redes-sociales">
+                    <a href="#" target="_blank" class="social-icon" title="Instagram">📷</a>
+                    <a href="https://wa.me/34600000000" target="_blank" class="social-icon" title="WhatsApp">💬</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dreams Coffee. Todos los derechos reservados. | <a href="#" style="color: rgba(255, 255, 255, 0.8);">Política de Privacidad</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
